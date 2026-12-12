@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Users</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  </head>
+  <body>
+    <h1>All Users</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Profile Picture</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Country</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user, details in users.items() %}
+        <tr>
+          <td>
+            {% if details["image"] %}
+            <img
+              src="{{ url_for('static', filename='images/users/' + details['image']) }}"
+              alt="{{ user }} profile picture"
+              width="80"
+              height="80"
+            />
+            {% else %}
+            <img
+              src="{{ url_for('static', filename='images/users/placeholder.svg') }}"
+              alt="Placeholder profile picture"
+              width="80"
+              height="80"
+            />
+            {% endif %}
+          </td>
+          <td>{{ user }}</td>
+          <td>{{ details["age"] }}</td>
+          <td>{{ details["country"] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <br />
+
+    <h2>Navigation</h2>
+
+    <a href="/upload-image">Upload profile picture</a>
+
+    <br /><br />
+    <a href="/update-country">Update user country</a>
+
+    <br /><br />
+    <a href="/">Back to Home</a>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  </head>
+  <body>
+    <div class="header-container">
+      <h1>Hello, {{ user_name }}!</h1>
+
+      {% if user_name in users %} {% if users[user_name]["image"] %}
+      <img
+        src="{{ url_for('static', filename='images/users/' + users[user_name]['image']) }}"
+        alt="{{ user_name }} profile picture"
+        class="profile-image"
+      />
+      {% else %}
+      <img
+        src="{{ url_for('static', filename='images/users/placeholder.svg') }}"
+        alt="Placeholder profile picture"
+        class="profile-image"
+      />
+      {% endif %} {% endif %}
+    </div>
+
+    <p>Meine erste dynamische Flask-Webseite mit Jinja2.</p>
+
+    <p>Current time: {{ current_time }}</p>
+
+    {% if user_name in users %}
+    <h2>Additional information</h2>
+
+    <p>Age: {{ users[user_name]["age"] }}</p>
+    <p>Country: {{ users[user_name]["country"] }}</p>
+
+    {% if users[user_name]["country"] == "USA" %}
+    <p>Special message for USA users: Welcome!</p>
+    {% endif %} {% else %}
+    <p>No additional information available for this user.</p>
+    {% endif %}
+
+    <h2>Navigation</h2>
+
+    <a href="/form">Enter your name</a>
+    <br /><br />
+    <a href="/all-users">Show all users</a>
+    <br /><br />
+    <a href="/greet/{{ user_name }}">Dynamic Greeting</a>
+    <br /><br />
+    <a href="/update-country">Update user country</a>
+    <br /><br />
+    {% if user_name in users %}
+    <a href="/upload-image">Upload profile picture</a>
+    <br /><br />
+    {% endif %}
+    <a href="/">Back to Home</a>
+  </body>
+</html>

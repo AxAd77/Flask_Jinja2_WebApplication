@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Profile Picture</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  </head>
+  <body>
+    <h1>Upload Profile Picture</h1>
+
+    <form method="POST" action="/upload-image" enctype="multipart/form-data">
+      <label for="username">Select user:</label>
+      <select id="username" name="username" required>
+        {% for username in users %}
+        <option value="{{ username }}">{{ username }}</option>
+        {% endfor %}
+      </select>
+
+      <br /><br />
+
+      <label for="image">Choose image:</label>
+      <input
+        type="file"
+        id="image"
+        name="image"
+        accept="image/png, image/jpeg, image/gif, image/webp"
+        required
+      />
+
+      <br /><br />
+
+      <input type="submit" value="Upload" />
+    </form>
+
+    <hr />
+
+    <h2>Navigation</h2>
+
+    <a href="/form">Enter your name</a>
+    <br /><br />
+    <a href="/all-users">Show all users</a>
+    <br /><br />
+    <a href="/update-country">Update user country</a>
+    <br /><br />
+    <a href="/upload-image">Upload profile picture</a>
+
+    <br /><br />
+    <a href="/">Back to Home</a>
+  </body>
+</html>

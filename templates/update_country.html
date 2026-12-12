@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update User Country</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  </head>
+  <body>
+    <h1>Update User Country</h1>
+
+    <form method="POST" action="/update-country">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required />
+
+      <br /><br />
+
+      <label for="country">New Country:</label>
+      <input type="text" id="country" name="country" required />
+
+      <br /><br />
+
+      <input type="submit" value="Update" />
+    </form>
+
+    <h2>Navigation</h2>
+
+    <a href="/all-users">Show all users</a>
+
+    <br /><br />
+    <a href="/">Back to Home</a>
+  </body>
+</html>
